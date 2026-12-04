@@ -7,6 +7,7 @@
 #include "windForceGenerator.h"
 #include "SpringForceGenerator.h"
 #include "ElasticBandForceGenerator.h"
+#include "BouyancyForceGenerator.h"
 #include "Particle.h"
 
 using namespace std;
@@ -16,8 +17,9 @@ class Scene4 : public Scene
 public:
 	explicit Scene4(std::string name) : Scene(std::move(name)), 
 		k(10.0f), currentIntegrator(Integrator::SemiEuler),
-		gravityEnabled(false), windEnabled(false)
-	{}
+		gravityEnabled(false), windEnabled(false)	{
+
+	}
 
 	~Scene4() override {
 		cleanup();
@@ -30,12 +32,26 @@ public:
 		windGen = new windForceGenerator(Vector3D(0, 20, 0), 30.0f, Vector3D(-30.0f, 0.0f, 0.0f), 1.0f, 0.0f);
 		windGen->setEnabled(false);
 
+		RenderItem* item;
+
 		// particula a un anchor
-		Vector3D anchorPoint1(0.0f, 25.0f, 0.0f);
-		anchorParticle1 = new Particle(anchorPoint1, Vector3D(0.0f, 0.0f, 0.0f), 
-									   Vector3D(0.0f, 0.0f, 0.0f), 1.0f, 5000.0f);
+		item = new RenderItem(
+			CreateShape(physx::PxBoxGeometry(0.5f, 0.5f, 0.5f), nullptr),
+			Vector4(0.0f, 1.0f, 0.0f, 1.0f)
+		);
+
+		anchorParticle1 = new Particle(
+			item,
+			Vector3D(0.0f, 25.0f, 0.0f),
+			Vector3D(0.0f, 0.0f, 0.0f),
+			Vector3D(0.0f, 0.0f, 0.0f),
+			1.0f, 5000.0f
+		);
+
+		item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr),Vector4(1.0f, 0.43f, 0.0f, 1.f));
 		
 		particle1 = new Particle(
+			item,
 			Vector3D(0.0f, 20.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
@@ -45,21 +61,22 @@ public:
 		springGen1 = new SpringForceGenerator(k, 5.0f, anchorParticle1);
 		springGen1->addAfeccted(particle1);
 
-		anchorRender1 = new RenderItem(
-			CreateShape(physx::PxBoxGeometry(0.5f, 0.5f, 0.5f), nullptr),
-			new physx::PxTransform(anchorPoint1),
-			Vector4(0.0f, 1.0f, 0.0f, 1.0f)
-		);
+
+		item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
 
 		// dos particulas entre si
 		particle2a = new Particle(
+			item,
 			Vector3D(-8.0f, 15.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			1.0f, 5000.0f
 		);
 
+		item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
+
 		particle2b = new Particle(
+			item,
 			Vector3D(-2.0f, 15.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
@@ -71,15 +88,21 @@ public:
 		springGen22 = new SpringForceGenerator(k, 6.0f, particle2a);
 		springGen22->addAfeccted(particle2b);
 
+		item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
+
 		//  dos particulas con banda elastica
 		particle3a = new Particle(
+			item,
 			Vector3D(2.0f, 15.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			1.0f, 5000.0f
 		);
 
+		item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
+
 		particle3b = new Particle(
+			item,
 			Vector3D(8.0f, 15.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
@@ -91,17 +114,38 @@ public:
 		elasticGen2 = new ElasticBandForceGenerator(k, 6.0f, particle3a);
 		elasticGen2->addAfeccted(particle3b);
 
+		// Crear partícula que represente la superficie del agua
+		Vector3D waterSurfacePos(15.0f, 10.0f, 0.0f);
+		item = new RenderItem(
+			CreateShape(physx::PxBoxGeometry(5.0f, 0.1f, 5.0f), nullptr),
+			Vector4(0.0f, 0.5f, 1.0f, 0.3f)  // Color azul transparente
+		);
+		waterParticle = new Particle(item, waterSurfacePos, Vector3D(0.0f, 0.0f, 0.0f),
+			Vector3D(0.0f, 0.0f, 0.0f), 1.0f, 5000.0f);
 
+		// Crear objeto flotante (Box)
+		item = new RenderItem(
+			CreateShape(physx::PxBoxGeometry(0.5f, 0.5f, 0.5f), nullptr),
+			Vector4(1.0f, 0.0f, 0.0f, 1.0f)  // Color rojo
+		);
+		floatingParticle = new Particle(
+			item,
+			Vector3D(15.0f, 12.0f, 0.0f),
+			Vector3D(0.0f, 0.0f, 0.0f),
+			Vector3D(0.0f, 0.0f, 0.0f),
+			200.0f, 5000.0f
+		);
 
-
-
+		// Crear generador de empuje (BouyancyForceGenerator)
+		bouyancyGen = new BouyancyForceGenerator(0.5f, 1.0f, 1000.0f, waterParticle);
+		bouyancyGen->addAfeccted(floatingParticle);
 
 		// añadir particulas a generadores
 		vector<Particle*> allParticles = { particle2a, particle3a };
 		for (Particle* p : allParticles) {
 			windGen->addAfeccted(p);
 		}
-		allParticles = { particle1 };
+		allParticles = { particle1,floatingParticle };
 		for (Particle* p : allParticles) {
 			gravityGen->addAfeccted(p);
 		}
@@ -172,6 +216,7 @@ public:
 		springGen22->update(dt);
 		elasticGen1->update(dt);
 		elasticGen2->update(dt);
+		bouyancyGen->update(dt);  // Actualizar generador de empuje
 
 		// Integrar todas las partículas (excepto anclajes)
 		particle1->integrate(dt, currentIntegrator);
@@ -179,6 +224,7 @@ public:
 		particle2b->integrate(dt, currentIntegrator);
 		particle3a->integrate(dt, currentIntegrator);
 		particle3b->integrate(dt, currentIntegrator);
+		floatingParticle->integrate(dt, currentIntegrator);
 	}
 
 	void cleanup() override {
@@ -189,6 +235,8 @@ public:
 		if (particle3a) delete particle3a;
 		if (particle3b) delete particle3b;
 		if (anchorParticle1) delete anchorParticle1;
+		if (floatingParticle) delete floatingParticle;
+		if (waterParticle) delete waterParticle;
 
 		// Limpiar generadores
 		if (gravityGen) {
@@ -219,8 +267,9 @@ public:
 			elasticGen2->clearAllReferences();
 			delete elasticGen2;
 		}
-		if (anchorRender1) {
-			anchorRender1->release();
+		if (bouyancyGen) {
+			bouyancyGen->clearAllReferences();
+			delete bouyancyGen;
 		}
 
 		// Reinicializar punteros
@@ -230,6 +279,8 @@ public:
 		particle3a = nullptr;
 		particle3b = nullptr;
 		anchorParticle1 = nullptr;
+		floatingParticle = nullptr;
+		waterParticle = nullptr;
 		gravityGen = nullptr;
 		windGen = nullptr;
 		springGen1 = nullptr;
@@ -237,7 +288,7 @@ public:
 		springGen22 = nullptr;
 		elasticGen1 = nullptr;
 		elasticGen2 = nullptr;
-		anchorRender1 = nullptr;
+		bouyancyGen = nullptr;
 	}
 
 private:
@@ -248,6 +299,8 @@ private:
 	Particle* particle2b = nullptr;
 	Particle* particle3a = nullptr;
 	Particle* particle3b = nullptr;
+	Particle* floatingParticle = nullptr;
+	Particle* waterParticle = nullptr;
 
 	// Generadores de fuerzas
 	gravityForceGenerator* gravityGen = nullptr;
@@ -257,9 +310,8 @@ private:
 	SpringForceGenerator* springGen22 = nullptr;
 	ElasticBandForceGenerator* elasticGen1 = nullptr;
 	ElasticBandForceGenerator* elasticGen2 = nullptr;
+	BouyancyForceGenerator* bouyancyGen = nullptr;
 
-	// Visualización
-	RenderItem* anchorRender1 = nullptr;
 
 	// Parámetros
 	float k;

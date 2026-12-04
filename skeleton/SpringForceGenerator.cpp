@@ -10,7 +10,7 @@ void SpringForceGenerator::applyForce(Particle* particle, double t) {
 	const float length = relative_pos_vector.magnitude();
 	const float delta_x = length - _resting_length;
 
-	force = relative_pos_vector * delta_x * _k;
+	force = relative_pos_vector * (delta_x * _k);
 
 	particle->addForce(force);
 }

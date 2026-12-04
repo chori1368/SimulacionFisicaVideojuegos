@@ -4,11 +4,9 @@
 
 class BouyancyForceGenerator : public forceGenerator {
 public:
-	BouyancyForceGenerator(float h, float v, float d, Particle* liquid);
+	BouyancyForceGenerator(float heght, float volume, float density, Particle* liquid);
 
 	virtual void applyForce(Particle* particle, double t) override;
-
-	virtual ~BouyancyForceGenerator();
 
 protected:
 	float _height;

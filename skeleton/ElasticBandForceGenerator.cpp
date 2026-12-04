@@ -15,7 +15,7 @@ void ElasticBandForceGenerator::applyForce(Particle* particle, double t)
 
 	// La goma solo aplica fuerza cuando se estira (delta_x > 0)
 	if (delta_x > 0.0f) {
-		Vector3D force = relative_pos_vector * delta_x * _k;
+		Vector3D force = relative_pos_vector * (delta_x * _k);
 		particle->addForce(force);
 	}
 	// Cuando se comprime (delta_x <= 0), no aplica fuerza

@@ -13,7 +13,7 @@ constexpr float DAMPING = 0.99f;
 class Particle
 {
 public:
-	Particle(const Vector3D& Pos, const Vector3D& Vel, const Vector3D& Xlr8, const float Mass, const float life);
+	Particle(RenderItem* item,const Vector3D& Pos, const Vector3D& Vel, const Vector3D& Xlr8, const float Mass, const float life);
 	virtual ~Particle();
 
 	virtual void integrate(double t, Integrator i);

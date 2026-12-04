@@ -65,25 +65,28 @@ public:
         float realVel;
         float simVel;
         float mass = 0.f;
-        
+        RenderItem* item;
         switch (key) {
         case 'c': // Bala de cañon
             realVel = 250.f;
             simVel = 50.f;
             mass = 15.f;
-                particles.push_back(new Proyectile(camera.p, shootDir, realVel + offsetVelocidad, simVel, mass + offsetMasa));
+            item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
+            particles.push_back(new Proyectile(item,camera.p, shootDir, realVel + offsetVelocidad, simVel, mass + offsetMasa));
             break;
         case 'v': // Bala de tanque
             realVel = 1800.f;
             simVel = 50.f;
             mass = 40.f;
-                particles.push_back(new Proyectile(camera.p, shootDir, realVel + offsetVelocidad, simVel, mass + offsetMasa));
+            item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
+            particles.push_back(new Proyectile(item,camera.p, shootDir, realVel + offsetVelocidad, simVel, mass + offsetMasa));
             break;
         case 'b': // Pistola
             realVel = 330.f;
             simVel = 50.f;
-            mass = .1f;
-                particles.push_back(new Proyectile(camera.p, shootDir, realVel + offsetVelocidad, simVel, mass + offsetMasa));
+            mass = 0.1f;
+            item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
+            particles.push_back(new Proyectile(item,camera.p, shootDir, realVel + offsetVelocidad, simVel, mass + offsetMasa));
             break;
 
         case 'y':

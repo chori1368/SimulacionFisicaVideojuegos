@@ -16,7 +16,8 @@ LparticleSystem::LparticleSystem(Vector3D Dir, Vector3D Pos, float Limit, float 
 void LparticleSystem::createParticle() {
 	Vector3D const Pos = Vector3D(pos.getX() + pos_dist(generator), pos.getY(), pos.getZ() + pos_dist(generator));
 	Vector3D const vel = Vector3D(dir.getX() + dir_dist(generator), dir.getY() + dir_dist(generator), dir.getZ() + dir_dist(generator)) * speed_dist(generator);
-	Particle* p = new Particle(Pos, vel, Vector3D(0.0f, 0.0f, 0.0f), masa, lifetime_dist(generator));
+	RenderItem* item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr),Vector4(1.0f, 0.43f, 0.0f, 1.f));
+	Particle* p = new Particle(item,Pos, vel, Vector3D(0.0f, 0.0f, 0.0f), masa, lifetime_dist(generator));
 	particles.push_back(p);
 
 	// Registrar en TODOS los generadores
