@@ -137,7 +137,7 @@ public:
 		);
 
 		// Crear generador de empuje (BouyancyForceGenerator)
-		bouyancyGen = new BouyancyForceGenerator(0.5f, 1.0f, 1000.0f, waterParticle);
+		bouyancyGen = new BouyancyForceGenerator(1.0f, 1.0f, 1000.0f, waterParticle);
 		bouyancyGen->addAfeccted(floatingParticle);
 
 		// añadir particulas a generadores
