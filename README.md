@@ -19,7 +19,11 @@
 
 Juego arcade en primera persona inspirado en  [Smash Hit](https://www.youtube.com/watch?v=84_8rYM-iG0), hecho con un motor de partículas propio y PhysX.
 Avanzas por un pasillo sin fin lanzando bolas contra los cristales. La partida termina cuando te quedas sin bolas.
-
+[foto1](gameImages/foto1.png)
+[foto2](gameImages/foto2.png)
+[foto4](gameImages/foto4.png)
+[foto5](gameImages/foto5.png)
+[foto3](gameImages/foto3.png)
 El programa arranca en la escena **5**: pulsa **Espacio** para jugar.
 
 ## Juego
@@ -28,8 +32,7 @@ El programa arranca en la escena **5**: pulsa **Espacio** para jugar.
 |---|---|
 | Espacio | Empezar la partida y lanzar bolas |
 | Arrastrar con el ratón o flechas | Apuntar |
-| R | Volver a la pantalla de inicio |
-| Shift + V | Salir a la escena vacía |
+| R | Reiniciar la partida |
 | Esc | Cerrar el programa |
 
 | Elemento | Puntos | Efecto |
@@ -38,7 +41,6 @@ El programa arranca en la escena **5**: pulsa **Espacio** para jugar.
 | Lámina de cristal | 10 | - |
 | Cristal colgado de un muelle | 25 | - |
 | Cristal que llega hasta ti | - | -5 bolas |
-| Columna | - | La bola rebota; no se rompe ni se mueve |
 
 Empiezas con 25 bolas.
 
