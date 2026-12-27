@@ -60,6 +60,13 @@ public:
 };
 
 double GetLastTime();
+
+// Ajustes de vista que usa el juego (escena 5)
+void SetCameraView(const physx::PxVec3& eye, const physx::PxVec3& dir);
+Vector4 SetBackgroundColor(const Vector4& color); // devuelve el color anterior
+void SetTitle(const char* title);
+// Texto en pantalla: "corner" arriba a la izquierda y "center" en el centro (admite '\n')
+void SetHudText(const char* corner, const char* center);
 Camera* GetCamera();
 
 physx::PxShape* CreateShape(const physx::PxGeometry& geo, const physx::PxMaterial* mat = nullptr);

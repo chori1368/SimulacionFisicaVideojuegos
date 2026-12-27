@@ -14,7 +14,33 @@
 
   Bienvenido al repositorio oficial del  **skeleton** base para las prácticas de la asignatura  **Simulación Física en Videojuegos**. Este proyecto contiene la plantilla de inicio integrada con el motor de física  **NVIDIA PhysX 4.1** y el sistema de renderizado para las prácticas del laboratorio.
 
-  
+ ---
+# Proyecto Final (juego)
+
+Juego arcade en primera persona inspirado en  [Smash Hit](https://www.youtube.com/watch?v=84_8rYM-iG0), hecho con un motor de partículas propio y PhysX.
+Avanzas por un pasillo sin fin lanzando bolas contra los cristales. La partida termina cuando te quedas sin bolas.
+
+El programa arranca en la escena **5**: pulsa **Espacio** para jugar.
+
+## Juego
+
+| Control | Función |
+|---|---|
+| Espacio | Empezar la partida y lanzar bolas |
+| Arrastrar con el ratón o flechas | Apuntar |
+| R | Volver a la pantalla de inicio |
+| Shift + V | Salir a la escena vacía |
+| Esc | Cerrar el programa |
+
+| Elemento | Puntos | Efecto |
+|---|---|---|
+| Diamante azul | 10 | +5 bolas |
+| Lámina de cristal | 10 | - |
+| Cristal colgado de un muelle | 25 | - |
+| Cristal que llega hasta ti | - | -5 bolas |
+| Columna | - | La bola rebota; no se rompe ni se mueve |
+
+Empiezas con 25 bolas.
 
  ---
  ## 🏗️ Arquitectura del Proyecto y Sistema de Escenas

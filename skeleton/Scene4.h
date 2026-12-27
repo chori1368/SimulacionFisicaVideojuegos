@@ -15,9 +15,9 @@ using namespace std;
 class Scene4 : public Scene
 {
 public:
-	explicit Scene4(std::string name) : Scene(std::move(name)), 
+	explicit Scene4(std::string name) : Scene(std::move(name)),
 		k(10.0f), currentIntegrator(Integrator::SemiEuler),
-		gravityEnabled(false), windEnabled(false)	{
+		gravityEnabled(false), windEnabled(false) {
 
 	}
 
@@ -45,11 +45,11 @@ public:
 			Vector3D(0.0f, 25.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
 			Vector3D(0.0f, 0.0f, 0.0f),
-			1.0f, 5000.0f
+			INFINITE_MASS, 5000.0f
 		);
 
-		item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr),Vector4(1.0f, 0.43f, 0.0f, 1.f));
-		
+		item = new RenderItem(CreateShape(physx::PxSphereGeometry(0.5f), nullptr), Vector4(1.0f, 0.43f, 0.0f, 1.f));
+
 		particle1 = new Particle(
 			item,
 			Vector3D(0.0f, 20.0f, 0.0f),
@@ -121,7 +121,7 @@ public:
 			Vector4(0.0f, 0.5f, 1.0f, 0.3f)  // Color azul transparente
 		);
 		waterParticle = new Particle(item, waterSurfacePos, Vector3D(0.0f, 0.0f, 0.0f),
-			Vector3D(0.0f, 0.0f, 0.0f), 1.0f, 5000.0f);
+			Vector3D(0.0f, 0.0f, 0.0f), INFINITE_MASS, 5000.0f);
 
 		// Crear objeto flotante (Box)
 		item = new RenderItem(
@@ -319,4 +319,3 @@ private:
 	bool gravityEnabled;
 	bool windEnabled;
 };
-

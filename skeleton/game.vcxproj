@@ -295,11 +295,14 @@
     <ClInclude Include="BouyancyForceGenerator.h" />
     <ClInclude Include="callbacks.hpp" />
     <ClInclude Include="core.hpp" />
+    <ClInclude Include="Corridor.h" />
+    <ClInclude Include="DustSystem.h" />
     <ClInclude Include="ElasticBandForceGenerator.h" />
     <ClInclude Include="EmptyScene.h" />
     <ClInclude Include="ExplosionForceGenerator.h" />
     <ClInclude Include="forceGenerator.h" />
     <ClInclude Include="FparticleSystem.h" />
+    <ClInclude Include="GameObjects.h" />
     <ClInclude Include="gravityForceGenerator.h" />
     <ClInclude Include="LparticleSystem.h" />
     <ClInclude Include="MparticleSystem.h" />
@@ -325,7 +328,9 @@
     <ClInclude Include="Scene2.h" />
     <ClInclude Include="Scene3.h" />
     <ClInclude Include="Scene4.h" />
+    <ClInclude Include="Scene5.h" />
     <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="ShardSystem.h" />
     <ClInclude Include="SpringForceGenerator.h" />
     <ClInclude Include="Vector3D.h" />
     <ClInclude Include="WhirlwindForceGenerator.h" />

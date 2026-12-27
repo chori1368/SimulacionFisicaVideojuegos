@@ -39,9 +39,10 @@ void SistemaSolidoRigido::update(float t)
 		(*it)->actualizarVida(t);
 		if ((*it)->debeMorir() || (*it)->getPosicion().y < -50.0f) {
 			_registro.deleteSolidoRegistry(*it);
-			delete *it;
+			delete* it;
 			it = _solidos.erase(it);
-		} else {
+		}
+		else {
 			++it;
 		}
 	}
@@ -104,6 +105,7 @@ SolidoRigido* SistemaSolidoRigido::crearCajaDinamica(PxPhysics* physics, PxScene
 
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
+	forma->release();
 	return new SolidoRigido(actor, ri, "caja", vidaMax);
 }
 
@@ -117,6 +119,7 @@ SolidoRigido* SistemaSolidoRigido::crearCajaEstatica(PxPhysics* physics, PxScene
 
 	// Genero un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
+	forma->release();
 	return new SolidoRigido(actor, ri, "suelo", -1.0f);
 }
 
@@ -131,5 +134,6 @@ SolidoRigido* SistemaSolidoRigido::crearCajaDinamicaInerciaManual(PxPhysics* phy
 	scene->addActor(*actor);
 
 	RenderItem* ri = new RenderItem(forma, actor, color);
+	forma->release();
 	return new SolidoRigido(actor, ri, "caja_inercia", vidaMax);
 }

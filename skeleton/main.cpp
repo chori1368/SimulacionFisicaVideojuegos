@@ -27,8 +27,10 @@
 #include "Scene2.h"
 #include "Scene3.h"
 #include "Scene4.h"
+#include "Scene5.h"
 #include "Practica5/EscenaSolidosRigidos.h"
 #include "Practica5/EjerciciosCuaterniones.h"
+#include "Practica5/EscenaJoints.h"
 
 
 #include <foundation/PxSimpleTypes.h>
@@ -45,16 +47,16 @@ using namespace physx;
 PxDefaultAllocator		gAllocator;
 PxDefaultErrorCallback	gErrorCallback;
 
-PxFoundation*			gFoundation = NULL;
-PxPhysics*				gPhysics	= NULL;
+PxFoundation* gFoundation = NULL;
+PxPhysics* gPhysics = NULL;
 
 
-PxMaterial*				gMaterial	= NULL;
+PxMaterial* gMaterial = NULL;
 
-PxPvd*                  gPvd        = NULL;
+PxPvd* gPvd = NULL;
 
-PxDefaultCpuDispatcher*	gDispatcher = NULL;
-PxScene*				gScene      = NULL;
+PxDefaultCpuDispatcher* gDispatcher = NULL;
+PxScene* gScene = NULL;
 ContactReportCallback gContactReportCallback;
 EscenaSolidosRigidos gEscenaP5;
 EjerciciosCuaterniones gEjerciciosP5;
@@ -78,13 +80,13 @@ void initPhysics(bool interactive)
 
 	gPvd = PxCreatePvd(*gFoundation);
 	PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate(PVD_HOST, 5425, 10);
-	
-	if(transport){
+
+	if (transport) {
 		gPvd->connect(*transport, PxPvdInstrumentationFlag::eALL);
 	}
-	
 
-	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(),true,gPvd);
+
+	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(), true, gPvd);
 
 	if (!gPhysics)
 	{
@@ -101,8 +103,8 @@ void initPhysics(bool interactive)
 
 	gDispatcher = PxDefaultCpuDispatcherCreate(2);
 	sceneDesc.cpuDispatcher = gDispatcher;
-	
-	
+
+
 	sceneDesc.filterShader = contactReportFilterShader;
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
@@ -113,14 +115,15 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<Scene2>("Escena2");
 	SceneManager::instance().registerScene<Scene3>("Escena3");
 	SceneManager::instance().registerScene<Scene4>("Escena4");
+	SceneManager::instance().registerScene<Scene5>("Escena5");
 
 	//pulsar y en escena vacia para activar la practica5
 	gEscenaP5.init(gPhysics, gScene);
 	gEjerciciosP5.init(gPhysics, gScene);
 
 	// Cargar la escena inicial
-	SceneManager::instance().changeScene("EscenaVacia");
-	
+	SceneManager::instance().changeScene("Escena5");
+
 }
 
 
@@ -129,7 +132,7 @@ void initPhysics(bool interactive)
 void stepPhysics(bool interactive, double t)
 {
 	PX_UNUSED(interactive);
-	
+
 	if (!gScene) return;
 
 	// Accumulate time and step the physics simulation in fixed timesteps
@@ -157,7 +160,7 @@ void stepPhysics(bool interactive, double t)
 void cleanupPhysics(bool interactive)
 {
 	PX_UNUSED(interactive);
-	 
+
 	gEscenaP5.cleanup();
 	gEjerciciosP5.cleanup();
 
@@ -170,10 +173,10 @@ void cleanupPhysics(bool interactive)
 		gDispatcher->release();
 		gDispatcher = nullptr;
 	}
-	
+
 	//Clean extensions before releasing physics
 	PxCloseExtensions();
-	
+
 	// Clean material and physics
 	if (gMaterial) {
 		gMaterial->release();
@@ -208,7 +211,7 @@ void keyPress(unsigned char key, const PxTransform& camera)
 
 	gEscenaP5.keyPress(key);
 	gEjerciciosP5.keyPress(key);
-	if(!gEscenaP5.isactive() && !gEjerciciosP5.isactive())
+	if (!gEscenaP5.isactive() && !gEjerciciosP5.isactive())
 		SceneManager::instance().keyPress(key, camera);
 }
 
@@ -219,7 +222,7 @@ void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)
 }
 
 
-int main(int, const char*const*)
+int main(int, const char* const*)
 {
 #ifndef OFFLINE_EXECUTION 
 	extern void renderLoop();
@@ -227,7 +230,7 @@ int main(int, const char*const*)
 #else
 	static const PxU32 frameCount = 100;
 	initPhysics(false);
-	for(PxU32 i=0; i<frameCount; i++)
+	for (PxU32 i = 0; i < frameCount; i++)
 		stepPhysics(false);
 	cleanupPhysics(false);
 #endif
