@@ -20,10 +20,10 @@
 Juego arcade en primera persona inspirado en  [Smash Hit](https://www.youtube.com/watch?v=84_8rYM-iG0), hecho con un motor de partículas propio y PhysX.
 Avanzas por un pasillo sin fin lanzando bolas contra los cristales. La partida termina cuando te quedas sin bolas. [Memoria del proyecto final](https://github.com/chori1368/SimulacionFisicaVideojuegos/blob/main/gameImages/Memoria%20—%20Rompe%20el%20cristal.pdf)
 
-<img src="gameImages/foto1.png" alt="foto1" width="500"/> <img src="gameImages/foto2.png" alt="foto2" width="500"/>
-<img src="gameImages/foto3.png" alt="foto3" width="500"/>
-<img src="gameImages/foto4.png" alt="foto4" width="500"/>
-<img src="gameImages/foto5.png" alt="foto5" width="500"/>
+<img src="gameImages/foto1.png" alt="foto1" width="300"/> <img src="gameImages/foto2.png" alt="foto2" width="300"/>
+<img src="gameImages/foto3.png" alt="foto3" width="300"/>
+<img src="gameImages/foto4.png" alt="foto4" width="300"/>
+<img src="gameImages/foto5.png" alt="foto5" width="300"/>
 
 El programa arranca en la escena **5**: pulsa **Espacio** para jugar.
 
